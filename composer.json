@@ -1,6 +1,6 @@
 {
   "name": "hboie/data-io-bundle",
-  "description": "Symfony Bundle import data from excel- or csv-files",
+  "description": "Symfony bundle to import data from Excel or CSV files into Doctrine entities (with mapping and validation) and to export data to Excel files",
   "type": "symfony-bundle",
   "authors": [
     {
@@ -8,28 +8,30 @@
       "email": "hans.boie@gmx.de"
     }
   ],
-  "keywords": ["Excel", "csv", "import", "symfony2", "bundle"],
+  "keywords": ["Excel", "csv", "import", "export", "symfony", "bundle"],
   "homepage": "https://github.com/hboie/DataIOBundle",
   "license": "MIT",
   "require": {
-    "php": "^7.2.5",
-    "symfony/framework-bundle": "~5.3",
-    "yectep/phpspreadsheet-bundle": "^0.1.0",
-    "doctrine/orm": "^2.7",
-    "symfony/yaml": "^5.3",
-    "symfony/property-access": "^5.3",
+    "php": ">=8.1",
     "ext-SimpleXML": "*",
-    "symfony/validator": "^5.3",
-    "doctrine/doctrine-bundle": "^2.4"
+    "symfony/framework-bundle": "^6.4 || ^7.0",
+    "symfony/property-access": "^6.4 || ^7.0",
+    "symfony/validator": "^6.4 || ^7.0",
+    "phpoffice/phpspreadsheet": "^2.3 || ^3.0 || ^4.0",
+    "doctrine/orm": "^2.14 || ^3.0",
+    "doctrine/doctrine-bundle": "^2.11"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5 || ^11.0"
   },
   "autoload": {
     "psr-4": {
-      "Hboie\\DataIOBundle\\": ""
+      "Hboie\\DataIOBundle\\": "src/"
     }
   },
-  "require-dev": {
-    "symfony/phpunit-bridge": "^5.3",
-    "phpunit/phpunit": "^9.5",
-    "symfony/test-pack": "^1.0"
+  "autoload-dev": {
+    "psr-4": {
+      "Hboie\\DataIOBundle\\Tests\\": "tests/"
+    }
   }
 }
